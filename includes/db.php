@@ -8,6 +8,13 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // ---------- Conexión ----------
+// Se conecta a Oracle Autonomous Database usando oci8 + el wallet que está en
+// <Instant Client>\network\admin (ver instrucciones en config/config.php).
+// DB_CONN es el nombre del servicio del tnsnames.ora (ej. proyectogrupo7_high).
+// Después de conectar se cambia el esquema actual a FERRE_OWNER, así las
+// consultas usan los nombres de tabla sin prefijo; FERRE_APP solo tiene los
+// permisos de usuario final (consultar y ejecutar los procedimientos, no
+// modificar tablas directamente).
 function db_connect()
 {
     static $conn = null;
@@ -303,7 +310,6 @@ function registrar_compra($id_proveedor, $items)
     }
 }
 
-//Utilidades
 // ---------- Utilidades ----------
 function h($s)
 {
