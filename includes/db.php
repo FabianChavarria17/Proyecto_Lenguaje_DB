@@ -157,6 +157,19 @@ function get_compras()
 
 function crear_producto($nombre, $desc, $precio, $stock_min, $id_categoria)
 {
+        // Validaciones de integridad
+    if (trim($nombre) === '') {
+        throw new Exception('El nombre del producto es obligatorio.');
+    }
+
+    if (!is_finite((float)$precio) || $precio <= 0) {
+        throw new Exception('El precio de venta debe ser mayor que cero.');
+    }
+
+    if ($stock_min < 0) {
+        throw new Exception('El stock mínimo no puede ser negativo.');
+    }
+    
     if (DEMO_MODE) {
         $d = &demo();
         $d['productos'][] = ['id_producto' => count($d['productos']) + 1, 'nombre' => $nombre,
